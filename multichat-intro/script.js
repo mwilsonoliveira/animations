@@ -136,8 +136,8 @@ function start() {
     const gap = 18;
     const totalHeight = remaining.reduce((height, message) => height + message.offsetHeight, 0) + gap * Math.max(0, remaining.length - 1);
     const columnWidth = Math.max(...remaining.map(message => message.offsetWidth));
-    const left = (innerWidth - columnWidth) / 2;
-    let top = (innerHeight - totalHeight) / 2;
+    const left = chatWindow.offsetLeft + 24;
+    let top = (innerHeight - totalHeight) / 2 + 14;
     remaining.forEach((message, index) => {
       message.classList.add('gathered');
       message.style.left = `${left}px`;
@@ -145,14 +145,33 @@ function start() {
       top += message.offsetHeight + gap;
     });
   }, gatherAt - 700, run);
+  later(() => { chatWindow.classList.add('frame-visible'); }, gatherAt + 300, run);
   later(() => {
+    const gathered = [...particlesEl.querySelectorAll('.floating-message')];
+    gathered.forEach((message) => {
+      message.className = 'message';
+      message.style.removeProperty('left');
+      message.style.removeProperty('top');
+      message.style.removeProperty('border-left-color');
+      const content = message.querySelector('.float-text');
+      content.className = 'message-content';
+      const username = content.querySelector('.float-user');
+      username.className = 'username';
+      messagesEl.appendChild(message);
+    });
     particlesEl.replaceChildren();
+    chatWindow.classList.remove('frame-visible');
     chatWindow.classList.add('visible');
-  }, gatherAt + 1100, run);
-  seed.forEach((item, i) => later(() => makeMessage(...item), 4050 + i * 180, run));
+  }, gatherAt + 1500, run);
+  let recentPlatforms = seed.slice(0, 14).map(([key]) => key).slice(-2);
   for (let i = 0; i < 48; i++) {
     later(() => {
-      const key = random(allPlatforms), p = platforms[key];
+      const availablePlatforms = recentPlatforms[0] === recentPlatforms[1]
+        ? allPlatforms.filter(platform => platform !== recentPlatforms[1])
+        : allPlatforms;
+      const key = random(availablePlatforms), p = platforms[key];
+      recentPlatforms.push(key);
+      recentPlatforms.shift();
       const emojiOnly = Math.random() < 0.14;
       const twitchCodes = ['KEKW', 'Pog', 'LUL', 'Kappa', 'PepeLaugh', 'FeelsGoodMan', 'PogU', 'Sadge', 'MonkaS', 'PauseChamp'];
       const twitchEmote = key === 'twitch' ? random(twitchCodes) : '';
@@ -166,7 +185,7 @@ function start() {
         ? key === 'twitch' ? twitchEmote : random(p.emojis)
         : '';
       makeMessage(key, random(p.users), text, extraEmoji);
-    }, 6500 + i * 380, run);
+    }, gatherAt + 1900 + i * 380, run);
   }
 }
 window.addEventListener('keydown', (event) => { if (event.code === 'Space' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) { event.preventDefault(); start(); } });

@@ -5,5 +5,13 @@
 .chat-emote{display:inline-block;width:auto;height:1.7em;max-width:3em;object-fit:contain;vertical-align:middle;margin:0 2px}
 .message-content{font-size:14px;font-weight:500}.username{font-size:13px;font-weight:800}.floating-message .float-text{font-size:13px;font-weight:500}.floating-message .float-user{font-weight:800}
 .floating-message.initial-message{width:max-content;max-width:min(340px,calc(100vw - 36px));padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;white-space:normal}.floating-message.initial-message .badge{flex:0 0 23px}
-.floating-message.gathered{z-index:3;transition:left .9s cubic-bezier(.2,.8,.2,1),top .9s cubic-bezier(.2,.8,.2,1),opacity .4s .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.floating-message.gathered{z-index:3;opacity:1;transform:none;transition:left .9s cubic-bezier(.2,.8,.2,1),top .9s cubic-bezier(.2,.8,.2,1)}
+.chat-window.frame-visible{opacity:1;transform:translateY(0) scale(1);background:transparent;box-shadow:none}
+.chat-window{isolation:isolate;border:1px solid transparent;background:#0e0e10;box-shadow:0 20px 70px #0009}
+.particles{z-index:5}
+.chat-window::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(180deg,#ffffff52 0%,#ffffff28 24%,#ffffff12 68%,#ffffff0d 100%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:0}
+.chat-window>*{position:relative;z-index:1}
+.chat-window.frame-visible{background:#0e0e10;box-shadow:none}
+.chat-window.frame-visible .chat-messages{opacity:1}
+.chat-window.visible .chat-messages{opacity:1}
 @media(max-width:600px){.chat-window{height:70vh}.message-content{font-size:12px}.replay{right:10px;bottom:10px}.floating-message{max-width:min(260px,calc(100vw - 28px));padding:8px}.floating-message .float-text{font-size:10px}}
