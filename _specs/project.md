@@ -8,7 +8,8 @@ Projeto de animações em páginas web para usar em vídeos e como fontes de nav
 
 - `apps/multichat-intro/`: sequência de mensagens dispersas que convergem para um chat central e continuam rolando.
 - `apps/multichat-infinite/`: overlay transparente de multichat contínuo, com filtros de plataforma/tema e controle de velocidade.
-- `shared/messages.js`: mensagens de demonstração organizadas por tema em `window.MultichatMessageThemes`; `general` também é exposto como `window.MultichatSharedMessages` para compatibilidade com a intro.
+- `shared/messages.js`: mensagens organizadas por tema (`window.MultichatMessageThemes`) e pools por animação/plataforma (`window.MultichatPlatformMessagePools`).
+- `shared/platforms.js`: metadados comuns de plataforma e fallback/carregamento do catálogo de emotes Twitch (`window.MultichatPlatforms`, `window.TwitchEmoteFallbacks`, `window.TwitchEmotes` e `window.loadTwitchEmotes`).
 - `shared/badges/`: badges PNG por plataforma, nomeados `<plataforma>-badge.png`.
 - `_specs/`: contexto e especificações SDD.
 - `apps/`: animações executáveis independentes.
@@ -25,7 +26,7 @@ As entradas compartilhadas são arrays no formato `[plataforma, usuário, texto,
 
 ### Badges
 
-Os arquivos compartilhados ficam em `shared/badges/`. Use esses arquivos nas duas páginas; atualize os caminhos relativos ao adicionar um novo consumidor. Evite cópias divergentes em pastas de animações.
+Os arquivos compartilhados ficam em `shared/badges/`. Use esses arquivos nas duas páginas; atualize os caminhos relativos ao adicionar um novo consumidor. Evite cópias divergentes em pastas de animações. Metadados como nome, cor, badge, usuários e emojis/emotes ficam em `shared/platforms.js`; pools de frases podem continuar no app quando forem específicos da animação.
 
 ### Emotes da Twitch
 
