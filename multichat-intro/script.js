@@ -11,7 +11,17 @@ const seed = [
   ['youtube', 'pedro.exe', 'Salve, chat! 🔥', '👏'], ['twitch', 'brunogg', 'Esse momento foi cinema 🎬', 'Pog'],
   ['kick', 'juhzinha', 'Que live insana 🔥', '🚀'], ['tiktok', 'gui.clips', 'Faz a dancinha kkk 😂', '😂'],
   ['youtube', 'Nina Costa', 'Que qualidade absurda 😮', '❤️'], ['twitch', 'xXDarkSoulXx', 'clipa isso! 📹', 'KEKW'],
-  ['kick', 'br4sil', 'Manda o papo!', '🔥'], ['tiktok', 'mah ★', 'A energia tá boa demais', '😍']
+  ['kick', 'br4sil', 'Manda o papo!', '🔥'], ['tiktok', 'mah ★', 'A energia tá boa demais', '😍'],
+  ['youtube', 'RafaM', 'Esse setup tá lindo!', '🚀'], ['twitch', 'M4theus', 'GG demais!', 'LUL'],
+  ['kick', 'luizfps', 'Partiu próxima partida', '👑'], ['tiktok', 'Leo Santos', 'Cheguei agora, o que perdi?', '💫'],
+  ['youtube', 'LunaLive', 'A melhor live da semana', '👏'], ['twitch', 'pixelNerd', 'Não tankei essa', 'Kappa'],
+  ['kick', 'ViniOn', 'Chat reunido, agora vai!', '💚'], ['tiktok', 'biazinha', 'Manda coração pro chat', '💖'],
+  ['youtube', 'pedro.exe', 'Já deixei o like', '❤️'], ['twitch', 'brunogg', 'Isso merece um clipe', 'PepeLaugh'],
+  ['kick', 'juhzinha', 'Que resenha boa', '🔥'], ['tiktok', 'gui.clips', 'Essa trend combina com a live', '😍'],
+  ['youtube', 'Nina Costa', 'Quem tá assistindo de qual cidade?', '✨'], ['twitch', 'xXDarkSoulxX', 'Olha essa jogada!', 'PauseChamp'],
+  ['kick', 'br4sil', 'Tropa reunida!', '🚀'], ['tiktok', 'mah ★', 'Te acompanho faz tempo', '🌹'],
+  ['youtube', 'RafaM', 'A música combina demais', '😂'], ['twitch', 'M4theus', 'Que jogada foi essa?', 'PogU'],
+  ['kick', 'luizfps', 'Hoje a live promete!', '💚'], ['tiktok', 'Leo Santos', 'Vim pelo vídeo de ontem', '💫']
 ];
 const messagesEl = document.querySelector('#messages');
 const particlesEl = document.querySelector('#particles');
@@ -20,25 +30,73 @@ const timers = [];
 let generation = 0;
 const later = (fn, delay, run) => { const id = setTimeout(() => { if (run === generation) fn(); }, delay); timers.push(id); };
 const random = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const twitchEmotes = new Map();
+const twitchEmoteFallbacks = {
+  KEKW: 'https://cdn.frankerfacez.com/emoticon/381875/2',
+  Pog: 'https://cdn.frankerfacez.com/emoticon/290589/2',
+  PogU: 'https://cdn.frankerfacez.com/emoticon/256055/2',
+  PepeLaugh: 'https://cdn.frankerfacez.com/emoticon/493540/2',
+  PauseChamp: 'https://cdn.frankerfacez.com/emoticon/349048/2',
+  Sadge: 'https://cdn.frankerfacez.com/emoticon/493537/2'
+};
+Object.entries(twitchEmoteFallbacks).forEach(([name, url]) => twitchEmotes.set(name, url));
+async function loadTwitchEmotes() {
+  try {
+    const response = await fetch('https://emotes.crippled.dev/v1/global/all');
+    if (!response.ok) throw new Error(`API respondeu ${response.status}`);
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new Error('Formato inesperado na resposta de emotes');
+    for (const emote of data) {
+      const url = emote.urls?.find(item => item.size === '2x')?.url ?? emote.urls?.find(item => item.size === '1x')?.url;
+      if (emote.code && url) twitchEmotes.set(emote.code, url);
+    }
+    document.querySelectorAll('.message, .floating-message').forEach((element) => {
+      const user = element.querySelector('.username, .float-user');
+      const key = Object.keys(platforms).find(platform => element.querySelector(`img.badge[src*="${platform}-badge"]`));
+      const content = element.querySelector('.message-content, .float-text');
+      if (!user || !content || key !== 'twitch') return;
+      const text = content.textContent.slice(user.textContent.length);
+      content.innerHTML = `<span class="${user.className}" style="color:${platforms.twitch.color}">${user.textContent}</span>${renderTwitchEmotes('twitch', text)}`;
+    });
+  } catch (error) {
+    console.warn('Não foi possível carregar os emotes da Twitch.', error);
+  }
+}
+function renderTwitchEmotes(key, text) {
+  if (key !== 'twitch' || twitchEmotes.size === 0) return text;
+  return text.replace(/\b[A-Za-z][A-Za-z0-9_]*\b/g, (code) => {
+    const canonicalCode = [...twitchEmotes.keys()].find(name => name.toLowerCase() === code.toLowerCase());
+    const url = canonicalCode && twitchEmotes.get(canonicalCode);
+    return url ? `<img class="chat-emote" src="${url}" alt="${canonicalCode}" title="${canonicalCode}">` : code;
+  });
+}
 function badgeMarkup(key) {
   const p = platforms[key];
   const badgeFiles = { youtube: 'youtube', tiktok: 'tiktok', twitch: 'twitch', kick: 'kick' };
   return `<img class="badge" src="img/badges/${badgeFiles[key]}-badge.png" alt="${p.name}">`;
 }
-function messageText(text, emote) {
-  return `${text}${emote ? ` <span class="emoji">${emote}</span>` : ''}`;
+function messageText(key, text, emote) {
+  const normalizedText = key === 'twitch'
+    ? text.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').replace(/\s{2,}/g, ' ').trim()
+    : text;
+  const renderedText = renderTwitchEmotes(key, normalizedText);
+  if (!emote) return renderedText;
+  const renderedEmote = key === 'twitch'
+    ? ` ${renderTwitchEmotes(key, emote)}`
+    : ` <span class="emoji">${emote}</span>`;
+  return `${renderedText}${renderedEmote}`;
 }
 function makeMessage(key, user, text, emote = '') {
   const p = platforms[key];
   const row = document.createElement('div'); row.className = 'message';
-  row.innerHTML = `${badgeMarkup(key)}<div class="message-content"><span class="username" style="color:${p.color}">${user}</span>${messageText(text, emote)}</div>`;
+  row.innerHTML = `${badgeMarkup(key)}<div class="message-content"><span class="username" style="color:${p.color}">${user}</span>${messageText(key, text, emote)}</div>`;
   messagesEl.appendChild(row);
   while (messagesEl.children.length > 16) messagesEl.firstElementChild.remove();
 }
 function makeFloat([key, user, text, emote], index, run) {
   const p = platforms[key], el = document.createElement('div');
   el.className = 'floating-message';
-  el.innerHTML = `${badgeMarkup(key)}<span class="float-text"><span class="float-user" style="color:${p.color}">${user}</span>${messageText(text, emote)}</span>`;
+  el.innerHTML = `${badgeMarkup(key)}<span class="float-text"><span class="float-user" style="color:${p.color}">${user}</span>${messageText(key, text, emote)}</span>`;
   particlesEl.appendChild(el);
   const margin = 24;
   const centerX = innerWidth / 2;
@@ -90,13 +148,26 @@ function start() {
     chatWindow.classList.add('visible');
   }, gatherAt + 1100, run);
   seed.forEach((item, i) => later(() => makeMessage(...item), 4050 + i * 180, run));
-  for (let i = 0; i < 28; i++) {
+  for (let i = 0; i < 48; i++) {
     later(() => {
       const key = random(allPlatforms), p = platforms[key];
-      makeMessage(key, random(p.users), random(p.messages), random(p.emojis));
-    }, 6500 + i * 540, run);
+      const emojiOnly = Math.random() < 0.14;
+      const twitchCodes = ['KEKW', 'Pog', 'LUL', 'Kappa', 'PepeLaugh', 'FeelsGoodMan', 'PogU', 'Sadge', 'MonkaS', 'PauseChamp'];
+      const twitchEmote = key === 'twitch' ? random(twitchCodes) : '';
+      const repeatedTwitchEmote = key === 'twitch' && Math.random() < 0.12;
+      const text = repeatedTwitchEmote
+        ? Array(5 + Math.floor(Math.random() * 4)).fill(twitchEmote).join(' ')
+        : emojiOnly
+          ? key === 'twitch' ? `${twitchEmote} ${random(twitchCodes)}` : `${random(p.emojis)} ${random(p.emojis)}`
+          : random(p.messages);
+      const extraEmoji = !emojiOnly && !repeatedTwitchEmote && Math.random() < 0.28
+        ? key === 'twitch' ? twitchEmote : random(p.emojis)
+        : '';
+      makeMessage(key, random(p.users), text, extraEmoji);
+    }, 6500 + i * 380, run);
   }
 }
 document.querySelector('#replay').addEventListener('click', start);
 window.addEventListener('keydown', (event) => { if (event.code === 'Space' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) { event.preventDefault(); start(); } });
+loadTwitchEmotes();
 start();
