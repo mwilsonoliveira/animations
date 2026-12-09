@@ -8,11 +8,10 @@ Projeto de animações em páginas web para usar em vídeos e como fontes de nav
 
 - `apps/multichat-intro/`: sequência de mensagens dispersas que convergem para um chat central e continuam rolando.
 - `apps/multichat-infinite/`: overlay transparente de multichat contínuo, com filtros de plataforma/tema e controle de velocidade.
-- `shared/messages.js`: mensagens organizadas por tema (`window.MultichatMessageThemes`) e pools por animação/plataforma (`window.MultichatPlatformMessagePools`).
-- `shared/platforms.js`: metadados comuns de plataforma e fallback/carregamento do catálogo de emotes Twitch (`window.MultichatPlatforms`, `window.TwitchEmoteFallbacks`, `window.TwitchEmotes` e `window.loadTwitchEmotes`).
+- `shared/messages.js`: mensagens organizadas por tema (`window.MultichatMessageThemes`) e pools por animação/plataforma (`window.MultichatPlatformMessagePools`). A intro usa o seed geral compartilhado; não mantenha cópias locais.
+- `shared/platforms.js`: metadados de plataforma (`window.MultichatPlatforms`), fallbacks de emotes Twitch (`window.TwitchEmoteFallbacks`), mapa (`window.TwitchEmotes`) e carregador comum (`window.loadTwitchEmotes`). Ambos os apps importam esse arquivo.
 - `shared/badges/`: badges PNG por plataforma, nomeados `<plataforma>-badge.png`.
 - `_specs/`: contexto e especificações SDD.
-- `apps/`: animações executáveis independentes.
 
 ## Contratos compartilhados
 
@@ -22,7 +21,7 @@ As entradas compartilhadas são arrays no formato `[plataforma, usuário, texto,
 
 ### Temas
 
-`window.MultichatMessageThemes` é um objeto cujas chaves são IDs estáveis de tema (por exemplo, `general` e `gta6`) e cujos valores são arrays de mensagens. Ao criar um tema, registre as mensagens aqui e conecte-o aos controles da animação que o oferece.
+`window.MultichatMessageThemes` é um objeto cujas chaves são IDs estáveis de tema (por exemplo, `general` e `gta6`) e cujos valores são arrays de mensagens. `window.MultichatPlatformMessagePools` guarda os textos por app e plataforma. Ao adicionar conteúdo, atualize esses dados compartilhados em vez de duplicá-los em `script.js`.
 
 ### Badges
 
@@ -30,7 +29,7 @@ Os arquivos compartilhados ficam em `shared/badges/`. Use esses arquivos nas dua
 
 ### Emotes da Twitch
 
-`multichat-infinite` consulta `https://emotes.crippled.dev/v1/global/all` e mantém URLs de fallback no código para emotes usados na amostra. A rede pode estar indisponível; a animação deve iniciar sem esperar pela API. Em mensagens Twitch, use códigos de emote e não emojis Unicode comuns.
+`shared/platforms.js` consulta `https://emotes.crippled.dev/v1/global/all` e mantém URLs de fallback para os emotes usados na amostra. Os dois apps compartilham o mesmo mapa; carregamento externo não pode bloquear a animação. Em mensagens Twitch, use códigos de emote e não emojis Unicode comuns.
 
 ## Requisitos operacionais
 
@@ -41,7 +40,7 @@ Os arquivos compartilhados ficam em `shared/badges/`. Use esses arquivos nas dua
 
 ## Verificações
 
-- Sintaxe: `node --check apps/multichat-intro/script.js` e `node --check apps/multichat-infinite/script.js`.
+- Sintaxe: `node --check shared/messages.js`, `node --check shared/platforms.js`, `node --check apps/multichat-intro/script.js` e `node --check apps/multichat-infinite/script.js`.
 - Visual: abrir a página no navegador e verificar animação, transparência, filtros, badges e emotes.
 - Captura final: verificar o posicionamento e a transparência usando uma fonte de navegador no OBS.
 

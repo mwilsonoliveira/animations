@@ -9,11 +9,11 @@ Exibir um chat de demonstração contínuo como overlay transparente, posicionad
 ## Comportamento atual
 
 - Adiciona mensagens continuamente e limita a quantidade renderizada para manter o overlay leve.
-- Usa mensagens compartilhadas e temas de `shared/messages.js`, mais variações aleatórias.
+- Usa temas e pools compartilhados de `../../shared/messages.js`, além de variações aleatórias filtradas por plataforma e tema.
 - Oferece checkboxes para filtrar YouTube, TikTok, Twitch e Kick e temas como Geral e GTA VI.
 - Botões `+` e `−` ajustam o intervalo entre mensagens; a barra indica velocidade mínima e máxima.
 - Evita repetir o mesmo conteúdo nos dez envios seguintes.
-- Emotes Twitch vêm da API pública com fallbacks; carregamento externo não bloqueia a primeira renderização.
+- Metadados e emotes Twitch vêm de `../../shared/platforms.js`; carregamento externo não bloqueia a primeira renderização.
 
 ## Critérios de aceitação
 

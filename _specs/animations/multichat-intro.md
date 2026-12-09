@@ -12,7 +12,7 @@ Mostrar mensagens de YouTube, TikTok, Twitch e Kick aparecendo pela tela, conver
 - A borda e o fundo do card aparecem durante a transição; as mensagens empilhadas são transferidas para o chat sem serem recriadas.
 - Mensagens novas entram abaixo das existentes, que sobem conforme o chat avança.
 - A tecla Espaço reinicia a sequência.
-- Seed esperado em `../../shared/messages.js`; conteúdo de plataforma, badges e tratamento de emote são contratos compartilhados documentados em `../project.md`.
+- Seed e pools de mensagens em `../../shared/messages.js`; metadados de plataforma e emotes Twitch em `../../shared/platforms.js`. Não mantenha cópias locais desses dados.
 
 ## Critérios de aceitação
 

@@ -20,8 +20,8 @@ Este diretório é a fonte de contexto para mudanças neste projeto. Use-o para 
 ## Organização
 
 - `project.md`: contexto permanente, arquitetura, contratos compartilhados e regras para agentes.
-- `../apps/`: páginas das animações.
-- `animations/`: especificações por animação.
+- `apps/` (na raiz do projeto): páginas das animações.
+- `animations/`: especificações por animação, dentro deste diretório SDD.
 - `templates/`: modelos para novas especificações e planos de tarefas.
 - `archive/`: especificações concluídas que ainda tenham valor histórico.
 
