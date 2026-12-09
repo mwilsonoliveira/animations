@@ -1,40 +1,6 @@
 const platformMessagePools = window.MultichatPlatformMessagePools.intro;
 const platforms = Object.fromEntries(Object.keys(window.MultichatPlatforms).map((key) => [key, { ...platformMessagePools[key], ...window.MultichatPlatforms[key] }]));
 const allPlatforms = Object.keys(platforms);
-const legacySeed = [
-  ["twitch", "pixelNerd", "Primeiro! 🥇", "💜"],
-  ["youtube", "LunaLive", "Cheguei na live! 👋", "✨"],
-  ["kick", "ViniOn", "Tamo ao vivo 🚀", "💚"],
-  ["tiktok", "biazinha", "Vim pelo TikTok 💖", "💖"],
-  ["youtube", "pedro.exe", "Salve, chat! 🔥", "👏"],
-  ["twitch", "brunogg", "Esse momento foi cinema 🎬", "Pog"],
-  ["kick", "juhzinha", "Que live insana 🔥", "🚀"],
-  ["tiktok", "gui.clips", "Faz a dancinha kkk 😂", "😂"],
-  ["youtube", "Nina Costa", "Que qualidade absurda 😮", "❤️"],
-  ["twitch", "xXDarkSoulXx", "clipa isso! 📹", "KEKW"],
-  ["kick", "br4sil", "Manda o papo!", "🔥"],
-  ["tiktok", "mah ★", "A energia tá boa demais", "😍"],
-  ["youtube", "RafaM", "Esse setup tá lindo!", "🚀"],
-  ["twitch", "M4theus", "GG demais!", "LUL"],
-  ["kick", "luizfps", "Partiu próxima partida", "👑"],
-  ["tiktok", "Leo Santos", "Cheguei agora, o que perdi?", "💫"],
-  ["youtube", "LunaLive", "A melhor live da semana", "👏"],
-  ["twitch", "pixelNerd", "Não tankei essa", "Kappa"],
-  ["kick", "ViniOn", "Chat reunido, agora vai!", "💚"],
-  ["tiktok", "biazinha", "Manda coração pro chat", "💖"],
-  ["youtube", "pedro.exe", "Já deixei o like", "❤️"],
-  ["twitch", "brunogg", "Isso merece um clipe", "PepeLaugh"],
-  ["kick", "juhzinha", "Que resenha boa", "🔥"],
-  ["tiktok", "gui.clips", "Essa trend combina com a live", "😍"],
-  ["youtube", "Nina Costa", "Quem tá assistindo de qual cidade?", "✨"],
-  ["twitch", "xXDarkSoulxX", "Olha essa jogada!", "PauseChamp"],
-  ["kick", "br4sil", "Tropa reunida!", "🚀"],
-  ["tiktok", "mah ★", "Te acompanho faz tempo", "🌹"],
-  ["youtube", "RafaM", "A música combina demais", "😂"],
-  ["twitch", "M4theus", "Que jogada foi essa?", "PogU"],
-  ["kick", "luizfps", "Hoje a live promete!", "💚"],
-  ["tiktok", "Leo Santos", "Vim pelo vídeo de ontem", "💫"],
-];
 const seed = window.MultichatSharedMessages;
 const messagesEl = document.querySelector("#messages");
 const particlesEl = document.querySelector("#particles");
