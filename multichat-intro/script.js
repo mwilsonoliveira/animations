@@ -149,7 +149,7 @@ function start() {
   later(() => {
     const gathered = [...particlesEl.querySelectorAll('.floating-message')];
     gathered.forEach((message) => {
-      message.className = 'message';
+      message.className = 'message stacked-message';
       message.style.removeProperty('left');
       message.style.removeProperty('top');
       message.style.removeProperty('border-left-color');

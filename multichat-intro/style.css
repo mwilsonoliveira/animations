@@ -14,4 +14,5 @@
 .chat-window.frame-visible{background:#0e0e10;box-shadow:none}
 .chat-window.frame-visible .chat-messages{opacity:1}
 .chat-window.visible .chat-messages{opacity:1}
+.message.stacked-message{animation:none;opacity:1;transform:none}
 @media(max-width:600px){.chat-window{height:70vh}.message-content{font-size:12px}.replay{right:10px;bottom:10px}.floating-message{max-width:min(260px,calc(100vw - 28px));padding:8px}.floating-message .float-text{font-size:10px}}
