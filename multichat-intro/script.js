@@ -34,6 +34,7 @@ const twitchEmotes = new Map();
 const twitchEmoteFallbacks = {
   KEKW: 'https://cdn.frankerfacez.com/emoticon/381875/2',
   Pog: 'https://cdn.frankerfacez.com/emoticon/290589/2',
+  LUL: 'https://cdn.frankerfacez.com/emoticon/752283/2',
   PogU: 'https://cdn.frankerfacez.com/emoticon/256055/2',
   PepeLaugh: 'https://cdn.frankerfacez.com/emoticon/493540/2',
   PauseChamp: 'https://cdn.frankerfacez.com/emoticon/349048/2',
@@ -130,7 +131,7 @@ function start() {
   chatWindow.classList.remove('visible');
   const duration = 22000;
   for (let i = 0; i < 14; i++) later(() => makeFloat(seed[i % seed.length], i, run), 700 + i * 185, run);
-  const gatherAt = 700 + 13 * 185 + 950 + 13 * 110;
+  const gatherAt = 700 + 13 * 185 + 900;
   later(() => {
     const remaining = [...particlesEl.querySelectorAll('.floating-message')];
     const gap = 18;
@@ -185,7 +186,7 @@ function start() {
         ? key === 'twitch' ? twitchEmote : random(p.emojis)
         : '';
       makeMessage(key, random(p.users), text, extraEmoji);
-    }, gatherAt + 1900 + i * 380, run);
+    }, gatherAt + 1600 + i * 380, run);
   }
 }
 window.addEventListener('keydown', (event) => { if (event.code === 'Space' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) { event.preventDefault(); start(); } });
