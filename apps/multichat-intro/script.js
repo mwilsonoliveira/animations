@@ -77,7 +77,7 @@ function renderTwitchEmotes(key, text) {
 function badgeMarkup(key) {
   const p = platforms[key];
   const badgeFiles = { youtube: 'youtube', tiktok: 'tiktok', twitch: 'twitch', kick: 'kick' };
-  return `<img class="badge" src="../shared/badges/${badgeFiles[key]}-badge.png" alt="${p.name}">`;
+  return `<img class="badge" src="../../shared/badges/${badgeFiles[key]}-badge.png" alt="${p.name}">`;
 }
 function messageText(key, text, emote) {
   const normalizedText = key === 'twitch'

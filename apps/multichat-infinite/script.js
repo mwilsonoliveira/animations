@@ -25,7 +25,7 @@ const twitchEmoteFallbacks = {
 };
 const twitchEmotes = new Map(Object.entries(twitchEmoteFallbacks));
 const random = values => values[Math.floor(Math.random() * values.length)];
-const badge = platform => `<img class="badge" src="../shared/badges/${platform}-badge.png" alt="${platform}">`;
+const badge = platform => `<img class="badge" src="../../shared/badges/${platform}-badge.png" alt="${platform}">`;
 function renderTwitch(text){
   return text.replace(/\b[A-Za-z][A-Za-z0-9_]*\b/g, code => {
     const name=[...twitchEmotes.keys()].find(item=>item.toLowerCase()===code.toLowerCase());
