@@ -35,6 +35,8 @@ const twitchEmoteFallbacks = {
   KEKW: 'https://cdn.frankerfacez.com/emoticon/381875/2',
   Pog: 'https://cdn.frankerfacez.com/emoticon/290589/2',
   LUL: 'https://cdn.frankerfacez.com/emoticon/752283/2',
+  PogChamp: 'https://cdn.frankerfacez.com/emoticon/555018/2',
+  HeyGuys: 'https://static-cdn.jtvnw.net/emoticons/v2/30259/default/dark/2.0',
   PogU: 'https://cdn.frankerfacez.com/emoticon/256055/2',
   PepeLaugh: 'https://cdn.frankerfacez.com/emoticon/493540/2',
   PauseChamp: 'https://cdn.frankerfacez.com/emoticon/349048/2',
@@ -174,7 +176,7 @@ function start() {
       recentPlatforms.push(key);
       recentPlatforms.shift();
       const emojiOnly = Math.random() < 0.14;
-      const twitchCodes = ['KEKW', 'Pog', 'LUL', 'Kappa', 'PepeLaugh', 'FeelsGoodMan', 'PogU', 'Sadge', 'MonkaS', 'PauseChamp'];
+      const twitchCodes = ['KEKW', 'Pog', 'LUL', 'Kappa', 'PepeLaugh', 'FeelsGoodMan', 'PogU', 'Sadge', 'MonkaS', 'PauseChamp', 'HeyGuys', 'PogChamp'];
       const twitchEmote = key === 'twitch' ? random(twitchCodes) : '';
       const repeatedTwitchEmote = key === 'twitch' && Math.random() < 0.12;
       const text = repeatedTwitchEmote
