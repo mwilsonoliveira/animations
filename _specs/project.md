@@ -6,11 +6,12 @@ Projeto de animações em páginas web para usar em vídeos e como fontes de nav
 
 ## Estrutura atual
 
-- `multichat-intro/`: sequência de mensagens dispersas que convergem para um chat central e continuam rolando.
-- `multichat-infinite/`: overlay transparente de multichat contínuo, com filtros de plataforma/tema e controle de velocidade.
+- `apps/multichat-intro/`: sequência de mensagens dispersas que convergem para um chat central e continuam rolando.
+- `apps/multichat-infinite/`: overlay transparente de multichat contínuo, com filtros de plataforma/tema e controle de velocidade.
 - `shared/messages.js`: mensagens de demonstração organizadas por tema em `window.MultichatMessageThemes`; `general` também é exposto como `window.MultichatSharedMessages` para compatibilidade com a intro.
 - `shared/badges/`: badges PNG por plataforma, nomeados `<plataforma>-badge.png`.
-- `specs/`: contexto e especificações SDD.
+- `_specs/`: contexto e especificações SDD.
+- `apps/`: animações executáveis independentes.
 
 ## Contratos compartilhados
 
@@ -39,7 +40,7 @@ Os arquivos compartilhados ficam em `shared/badges/`. Use esses arquivos nas dua
 
 ## Verificações
 
-- Sintaxe: `node --check multichat-intro/script.js` e `node --check multichat-infinite/script.js`.
+- Sintaxe: `node --check apps/multichat-intro/script.js` e `node --check apps/multichat-infinite/script.js`.
 - Visual: abrir a página no navegador e verificar animação, transparência, filtros, badges e emotes.
 - Captura final: verificar o posicionamento e a transparência usando uma fonte de navegador no OBS.
 

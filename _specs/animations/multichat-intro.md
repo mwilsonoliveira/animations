@@ -1,5 +1,7 @@
 # Especificação: introdução do multichat
 
+Aplicação: `../../apps/multichat-intro/`.
+
 ## Propósito
 
 Mostrar mensagens de YouTube, TikTok, Twitch e Kick aparecendo pela tela, convergindo para uma coluna e entrando em um card central. O chat continua recebendo mensagens até o fim da sequência.
