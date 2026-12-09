@@ -4,5 +4,6 @@
 .floating-message{width:max-content;max-width:min(340px,calc(100vw - 36px));white-space:normal;overflow-wrap:anywhere}.floating-message .float-text{min-width:0;flex:1}.floating-message .badge{flex:0 0 23px}
 .chat-emote{display:inline-block;width:auto;height:1.7em;max-width:3em;object-fit:contain;vertical-align:middle;margin:0 2px}
 .message-content{font-size:14px;font-weight:500}.username{font-size:13px;font-weight:800}.floating-message .float-text{font-size:13px;font-weight:500}.floating-message .float-user{font-weight:800}
+.floating-message.initial-message{width:max-content;max-width:min(340px,calc(100vw - 36px));padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;white-space:normal}.floating-message.initial-message .badge{flex:0 0 23px}
 .floating-message.gathered{z-index:3;transition:left .9s cubic-bezier(.2,.8,.2,1),top .9s cubic-bezier(.2,.8,.2,1),opacity .4s .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
 @media(max-width:600px){.chat-window{height:70vh}.message-content{font-size:12px}.replay{right:10px;bottom:10px}.floating-message{max-width:min(260px,calc(100vw - 28px));padding:8px}.floating-message .float-text{font-size:10px}}

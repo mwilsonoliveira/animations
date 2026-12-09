@@ -95,7 +95,7 @@ function makeMessage(key, user, text, emote = '') {
 }
 function makeFloat([key, user, text, emote], index, run) {
   const p = platforms[key], el = document.createElement('div');
-  el.className = 'floating-message';
+  el.className = 'floating-message initial-message';
   el.innerHTML = `${badgeMarkup(key)}<span class="float-text"><span class="float-user" style="color:${p.color}">${user}</span>${messageText(key, text, emote)}</span>`;
   particlesEl.appendChild(el);
   const margin = 24;
@@ -113,7 +113,9 @@ function makeFloat([key, user, text, emote], index, run) {
     const candidate = { x: minX + Math.random() * Math.max(0, maxX - minX), y: minY + Math.random() * Math.max(0, maxY - minY) };
     const overlaps = existing.some(message => {
       const left = parseFloat(message.style.left), top = parseFloat(message.style.top);
-      return candidate.x < left + message.offsetWidth + 24 && candidate.x + el.offsetWidth + 24 > left && candidate.y < top + message.offsetHeight + 18 && candidate.y + el.offsetHeight + 18 > top;
+      const horizontalGap = 54;
+      const verticalGap = 38;
+      return candidate.x < left + message.offsetWidth + horizontalGap && candidate.x + el.offsetWidth + horizontalGap > left && candidate.y < top + message.offsetHeight + verticalGap && candidate.y + el.offsetHeight + verticalGap > top;
     });
     if (!overlaps) { position = candidate; break; }
   }
@@ -131,7 +133,7 @@ function start() {
   const gatherAt = 700 + 13 * 185 + 950 + 13 * 110;
   later(() => {
     const remaining = [...particlesEl.querySelectorAll('.floating-message')];
-    const gap = 5;
+    const gap = 18;
     const totalHeight = remaining.reduce((height, message) => height + message.offsetHeight, 0) + gap * Math.max(0, remaining.length - 1);
     const columnWidth = Math.max(...remaining.map(message => message.offsetWidth));
     const left = (innerWidth - columnWidth) / 2;
@@ -167,7 +169,6 @@ function start() {
     }, 6500 + i * 380, run);
   }
 }
-document.querySelector('#replay').addEventListener('click', start);
 window.addEventListener('keydown', (event) => { if (event.code === 'Space' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) { event.preventDefault(); start(); } });
 loadTwitchEmotes();
 start();
