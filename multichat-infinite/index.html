@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multichat Infinito</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="overlay" aria-label="Multichat ao vivo">
+    <div class="chat" id="chat" aria-live="off"></div>
+    <aside class="filters" aria-label="Filtros do multichat">
+      <fieldset><legend>Plataformas</legend>
+        <label><input type="checkbox" data-platform="youtube" checked> YouTube</label>
+        <label><input type="checkbox" data-platform="tiktok" checked> TikTok</label>
+        <label><input type="checkbox" data-platform="twitch" checked> Twitch</label>
+        <label><input type="checkbox" data-platform="kick" checked> Kick</label>
+      </fieldset>
+      <fieldset><legend>Temas</legend>
+        <label><input type="checkbox" data-theme="general" checked> Geral</label>
+        <label><input type="checkbox" data-theme="gta6" checked> GTA VI</label>
+      </fieldset>
+    </aside>
+    <div class="speed-panel" aria-label="Controle de velocidade do chat">
+        <div class="speed-meter" role="meter" aria-label="Velocidade atual" aria-valuemin="0" aria-valuemax="100" aria-valuenow="31">
+        <div class="speed-meter-labels"><span>MIN</span><span>MAX</span></div>
+        <div class="speed-meter-track"><span id="speedMeterFill"></span><i id="speedMeterThumb"></i></div>
+      </div>
+      <div class="speed-controls">
+        <button id="slower" type="button" aria-label="Diminuir velocidade">−</button>
+        <button id="faster" type="button" aria-label="Aumentar velocidade">+</button>
+      </div>
+    </div>
+  </main>
+  <script src="../shared/messages.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

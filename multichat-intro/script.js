@@ -5,7 +5,7 @@ const platforms = {
   kick: { name: 'Kick', mark: 'K', badge: 'kk', color: '#8cff69', users: ['ViniOn', 'juhzinha', 'br4sil', 'luizfps'], messages: ['Tamo ao vivo 🚀', 'Cheguei junto!', 'Que live insana 🔥', 'Manda o papo!', 'Salve do Kick 💚'], emojis: ['💚', '🚀', '🔥', '👑', 'W'] }
 };
 const allPlatforms = Object.keys(platforms);
-const seed = [
+const legacySeed = [
   ['twitch', 'pixelNerd', 'Primeiro! 🥇', '💜'], ['youtube', 'LunaLive', 'Cheguei na live! 👋', '✨'],
   ['kick', 'ViniOn', 'Tamo ao vivo 🚀', '💚'], ['tiktok', 'biazinha', 'Vim pelo TikTok 💖', '💖'],
   ['youtube', 'pedro.exe', 'Salve, chat! 🔥', '👏'], ['twitch', 'brunogg', 'Esse momento foi cinema 🎬', 'Pog'],
@@ -23,6 +23,7 @@ const seed = [
   ['youtube', 'RafaM', 'A música combina demais', '😂'], ['twitch', 'M4theus', 'Que jogada foi essa?', 'PogU'],
   ['kick', 'luizfps', 'Hoje a live promete!', '💚'], ['tiktok', 'Leo Santos', 'Vim pelo vídeo de ontem', '💫']
 ];
+const seed = window.MultichatSharedMessages;
 const messagesEl = document.querySelector('#messages');
 const particlesEl = document.querySelector('#particles');
 const chatWindow = document.querySelector('#chatWindow');
@@ -76,7 +77,7 @@ function renderTwitchEmotes(key, text) {
 function badgeMarkup(key) {
   const p = platforms[key];
   const badgeFiles = { youtube: 'youtube', tiktok: 'tiktok', twitch: 'twitch', kick: 'kick' };
-  return `<img class="badge" src="img/badges/${badgeFiles[key]}-badge.png" alt="${p.name}">`;
+  return `<img class="badge" src="../shared/badges/${badgeFiles[key]}-badge.png" alt="${p.name}">`;
 }
 function messageText(key, text, emote) {
   const normalizedText = key === 'twitch'
